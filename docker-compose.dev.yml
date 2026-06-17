@@ -1,0 +1,18 @@
+# 开发环境单实例配置
+version: '3.8'
+
+services:
+  codefree-proxy:
+    build: .
+    container_name: codefree-proxy
+    ports:
+      - "8016:8016"
+    environment:
+      - CODEFREE_ID_TOKEN=292592
+      - CODEFREE_API_KEY=VwCSiT0m7iful7cjAKR0xt+cOiTFQqnDEOVKY3sgRCSrgfic1qVNeEnGHKq5fq3a
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8016/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
